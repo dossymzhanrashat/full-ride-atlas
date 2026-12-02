@@ -114,14 +114,22 @@ a{color:inherit}
 @keyframes pop{0%{opacity:0;transform:translateY(-26px) scale(.2)}60%{opacity:1;transform:translateY(2px) scale(1.12)}100%{opacity:1;transform:none}}
 .pin:focus{outline:none}
 .pin .foot{fill:var(--c);opacity:.55;filter:drop-shadow(0 0 6px var(--c))}
-.pin .shadow{fill:#000;opacity:.55;transform-box:fill-box;transform-origin:center;animation:shadow 4s ease-in-out infinite alternate;animation-delay:var(--bd,0s)}
+.pin .shadow{fill:#000;opacity:.55;transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease),opacity .45s}
+.pin:hover .shadow,.pin.hot .shadow{transform:scale(1.6);opacity:.4}
 .pin .stem{stroke:var(--c);stroke-width:1.2;stroke-linecap:round;opacity:.7}
 .pin .hit{fill:transparent}
-.pin .float{animation:bob 4s ease-in-out infinite alternate;animation-delay:var(--bd,0s)}
+.pin .glow{fill:url(#footgrad);opacity:.32;pointer-events:none}
+.pin.ghost .glow{opacity:.12}
+.pin.sel .float{animation:bob 2.6s ease-in-out infinite alternate}
 .pin .tilt{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s var(--ease)}
-.pin:hover .tilt,.pin.hot .tilt,.pin:focus-visible .tilt{transform:translateY(-6px) scale(1.22)}
-.pin.sel .tilt{transform:translateY(-8px) scale(1.32)}
-.pin.sel .float{animation:bob 4s ease-in-out infinite alternate,spin 1.1s var(--ease) 1}
+.pin.sel .tilt{transform:translateY(-6px) scale(var(--ss,1.35))}
+.pin:hover .tilt,.pin.hot .tilt,.pin:focus-visible .tilt{transform:translateY(-10px) scale(var(--hs,2.2))}
+.pin:hover .lbl,.pin.hot .lbl{transform:translate(calc(22px * var(--hs,2.2) - 22px),0)}
+.city{pointer-events:none;transition:opacity .4s}
+.city.off{opacity:0}
+.city circle{fill:#a9b6d8}
+.city text{font:600 9.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;fill:#97a4c6;stroke:var(--ink);stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
+.city.t2 text{font-size:8.5px;fill:#7c89ad}
 .pin .logo{filter:url(#emboss);pointer-events:none}
 .pin .depth{filter:url(#depth);pointer-events:none}
 .pin.ghost .logo{filter:url(#gray);opacity:.55}
@@ -133,7 +141,7 @@ a{color:inherit}
 @keyframes spin{0%{transform:scaleX(1)}35%{transform:scaleX(-.85)}70%{transform:scaleX(1.06)}100%{transform:scaleX(1)}}
 .pin .pulse{fill:none;stroke:var(--c);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:pulse 3.2s var(--ease) infinite;animation-delay:var(--pd,0s)}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
-.pin .lbl{opacity:0;transition:opacity .3s;pointer-events:none}
+.pin .lbl{opacity:0;transition:opacity .3s,transform .45s var(--ease);pointer-events:none}
 .pin .lbl rect{fill:rgba(7,12,25,.86);stroke:var(--line)}
 .pin .lbl text{font:600 11px var(--f-body);fill:var(--fg)}
 #map.zoomed .pin .lbl,.pin:hover .lbl,.pin.hot .lbl,.pin.sel .lbl{opacity:1}
@@ -186,18 +194,22 @@ a{color:inherit}
 .dossier.open{transform:none}
 .dscroll{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .ph{position:relative;aspect-ratio:16/10.5;overflow:hidden;margin:0;background:var(--raise)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-out both}
-.ph.enter img{animation:reveal 1.1s var(--ease) both,kb 22s ease-out both}
+.ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-out both}
+.ph.enter > img{animation:reveal 1.1s var(--ease) both,kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.02) translate(0,0)}}
 @keyframes reveal{from{clip-path:inset(0 0 100% 0);filter:brightness(1.8) saturate(.2)}to{clip-path:inset(0);filter:none}}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,25,.55) 0%,transparent 28%,transparent 55%,rgba(13,20,39,.96) 100%);pointer-events:none}
 .ph-top{position:absolute;top:14px;left:14px;right:14px;z-index:2;display:flex;align-items:center;gap:8px}
-.dlogo{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.ttl > div{min-width:0}
+.plate{flex:none;width:78px;height:78px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 30px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dlogo{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.xbtn{position:relative;z-index:3}
 .rkb{font:600 13px var(--f-mono);padding:5px 9px;border-radius:8px;background:var(--c);color:#0a0f1e}
 .tierb{font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(7,12,25,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .xbtn{margin-left:auto;width:32px;height:32px;border-radius:50%;background:rgba(7,12,25,.6);border:1px solid rgba(255,255,255,.16);font-size:18px;line-height:1;display:grid;place-items:center}
 .xbtn:hover{background:rgba(7,12,25,.9)}
-.ph figcaption{position:absolute;right:12px;bottom:8px;z-index:2;font:10px var(--f-mono);color:rgba(235,239,248,.55)}
+.ph figcaption{position:absolute;right:14px;top:56px;z-index:2;font:10px var(--f-mono);color:rgba(235,239,248,.55)}
 .ph figcaption a{text-decoration:none}
 .ph figcaption a:hover{text-decoration:underline;color:var(--fg)}
 .dz{padding:0 22px 22px;margin-top:-58px;position:relative;z-index:3;display:grid;gap:18px}
@@ -468,6 +480,7 @@ blockquote{margin:0;padding:0 0 0 14px;border-left:2px solid var(--c);font:itali
         <rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#dots)"/>
         <g id="land"></g>
         <g id="coast"></g>
+        <g id="cities"></g>
         <g id="leaders"></g>
         <g id="arcs"></g>
         <g id="pins"></g>
@@ -540,6 +553,18 @@ GEO.states.forEach((s, i) => {
 svgEl("path", { d: GEO.nation, class: "coast-glow" }, gCoast);
 const coast = svgEl("path", { d: GEO.nation, class: "coast" }, gCoast);
 
+/* ---------- map: cities ---------- */
+const gCities = $("#cities");
+const cityEls = (typeof CITIES === "undefined" ? [] : CITIES).map(c => {
+  const g = svgEl("g", { class: "city t" + c.t }, gCities);
+  svgEl("circle", { r: 2.2 }, g);
+  const t = c.s === "b"
+    ? svgEl("text", { x: 0, y: 15, "text-anchor": "middle" }, g)
+    : svgEl("text", { x: c.s === "l" ? -6 : 6, y: 3.4, "text-anchor": c.s === "l" ? "end" : "start" }, g);
+  t.textContent = c.n;
+  return { c, g };
+});
+
 /* ---------- map: pins ---------- */
 const pins = [];
 function makePin(d, i) {
@@ -558,8 +583,9 @@ function makePin(d, i) {
   /* the crest itself, floating above its campus */
   const fl = svgEl("g", { class: "float" }, body);
   fl.style.setProperty("--bd", "-" + bob);
+  svgEl("circle", { cy: -18, r: 24, class: "hit" }, body);
   const tilt = svgEl("g", { class: "tilt" }, fl);
-  svgEl("circle", { cy: -26, r: 22, class: "hit" }, tilt);
+  svgEl("circle", { cy: -26, r: 21, class: "glow" }, tilt);
   const src = `img/logo/${d.k}.png`;
   const round = d.k === "duke" || d.k === "lafayette";
   const mk = (cls, dy) => {
@@ -577,7 +603,7 @@ function makePin(d, i) {
   const anchor = svgEl("circle", { class: "anchor", r: 2 }, gLead);
   anchor.style.setProperty("--c", d.ghost ? "var(--ghost)" : `var(--${d.rt})`);
   const p = { d, g, rect, txt, line, anchor, vis: !d.ghost, px: 0, py: 0 };
-  g.addEventListener("pointerenter", () => { if (!dragMoved) showTip(p); hotItem(d.k, true); });
+  g.addEventListener("pointerenter", () => { raise(g); if (!dragMoved) showTip(p); hotItem(d.k, true); });
   g.addEventListener("pointerleave", () => { hideTip(); hotItem(d.k, false); });
   g.addEventListener("click", e => { if (dragMoved) return; e.stopPropagation(); if (d.ghost) { showTip(p, true); return; } stopTour(); select(d.k); });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(d.k); } });
@@ -588,11 +614,14 @@ function makePin(d, i) {
 SCHOOLS.forEach(makePin);
 GHOSTS.forEach(makePin);
 const PIN = {}; pins.forEach(p => PIN[p.d.k] = p);
+/* draw the hovered or selected crest above its neighbours */
+/* moves the later siblings behind it instead of moving the node itself, so hover state and pointer events survive */
+function raise(g) { while (g.nextSibling) gPins.insertBefore(g.nextSibling, g); }
 document.fonts && document.fonts.ready.then(() => pins.forEach(p => { try { p.rect.setAttribute("width", p.txt.getComputedTextLength() + 15); } catch (e) {} }));
 pins.forEach(p => p.rect.setAttribute("width", p.txt.textContent.length * 6.6 + 15));
 
 /* ---------- view / zoom ---------- */
-const view = { cx: 487.5, cy: 305, w: 975 };
+const view = { cx: 487.5, cy: 305, w: 1040 };
 let W = 1, H = 1;
 const scale = (w = view.w) => Math.min(W / w, H / (w * RATIO));
 const clampView = () => {
@@ -609,9 +638,19 @@ function applyView() {
 }
 function layout() {
   const s = scale();
+  /* crests shrink when zoomed out so the dense Northeast stays readable, and grow back as you zoom in */
+  const z = 975 / view.w;
+  const k = Math.max(0.52, Math.min(1, 0.52 + 0.19 * (z - 1)));
+  pinK = k;
+  svg.style.setProperty("--hs", Math.min(4.2, 2.2 / k).toFixed(3));
+  svg.style.setProperty("--ss", Math.max(1.35, 1.25 / k).toFixed(3));
+  cityEls.forEach(({ c, g }) => {
+    g.setAttribute("transform", `translate(${c.x} ${c.y}) scale(${(1 / s).toFixed(4)})`);
+    g.classList.toggle("off", c.t === 2 && z < 2.2);
+  });
   const vis = pins.filter(p => p.vis);
   const pts = vis.map(p => { const [x, y] = toScreen(p.d.x, p.d.y, s); return { p, x, y, tx: x, ty: y }; });
-  const D = 38;
+  const D = 40 * k;
   for (let it = 0; it < 48; it++) {
     let moved = false;
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
@@ -628,8 +667,8 @@ function layout() {
   pts.forEach(q => {
     const mx = view.cx + (q.x - W / 2) / s, my = view.cy + (q.y - H / 2) / s;
     q.p.px = q.x; q.p.py = q.y; q.p.mx = mx; q.p.my = my;
-    q.p.g.setAttribute("transform", `translate(${mx.toFixed(2)} ${my.toFixed(2)}) scale(${(1 / s).toFixed(4)})`);
-    const off = Math.hypot(q.x - q.tx, q.y - q.ty) > 6;
+    q.p.g.setAttribute("transform", `translate(${mx.toFixed(2)} ${my.toFixed(2)}) scale(${(k / s).toFixed(4)})`);
+    const off = Math.hypot(q.x - q.tx, q.y - q.ty) > 5;
     q.p.line.setAttribute("x1", q.p.d.x); q.p.line.setAttribute("y1", q.p.d.y);
     q.p.line.setAttribute("x2", mx); q.p.line.setAttribute("y2", my);
     q.p.line.style.opacity = off ? 1 : 0;
@@ -641,7 +680,7 @@ function layout() {
   svg.classList.toggle("zoomed", s > 2.3);
   if (tipFor) placeTip(tipFor);
 }
-let flight = null;
+let flight = null, pinK = 1;
 function flyTo(cx, cy, w, dur = 1300) {
   if (flight) cancelAnimationFrame(flight);
   if (RM || dur === 0) { Object.assign(view, { cx, cy, w }); applyView(); return; }
@@ -665,7 +704,7 @@ function dossierOffset(w) {
   const dw = $("#dossier").offsetWidth + 24;
   return (dw / 2) / scale(w);
 }
-const REGIONS = { us: [487.5, 305, 975], ne: [860, 190, 300], bos: [918, 152, 70], west: [110, 345, 300] };
+const REGIONS = { us: [487.5, 305, 1040], ne: [860, 190, 300], bos: [918, 152, 70], west: [110, 345, 300] };
 function goRegion(r) {
   const [cx, cy, w] = REGIONS[r];
   flyTo(cx + dossierOffset(w), cy, w);
@@ -703,6 +742,7 @@ const endPtr = e => {
 svg.addEventListener("pointerup", endPtr);
 svg.addEventListener("pointercancel", endPtr);
 svg.addEventListener("click", () => { if (!dragMoved) hideTip(); });
+svg.addEventListener("pointerleave", () => { hideTip(); document.querySelectorAll(".pin.hot").forEach(g => g.classList.remove("hot")); });
 svg.addEventListener("wheel", e => {
   e.preventDefault();
   if (flight) cancelAnimationFrame(flight);
@@ -738,9 +778,12 @@ function showTip(p, sticky) {
   requestAnimationFrame(() => tip.classList.add("show"));
 }
 function placeTip(p) {
+  /* keep the card clear of the enlarged crest (about 40px wide at rest, scaled by --hs on hover) */
   const tw = 248, th = tip.offsetHeight || 200;
-  let x = p.px + 22, y = p.py - th / 2;
-  if (x + tw > W - 12) x = p.px - tw - 22;
+  const half = 18 * pinK * Math.min(4.2, 2.2 / pinK) + 16;
+  const cy = p.py - 28 * pinK * Math.min(4.2, 2.2 / pinK) * 0.9;
+  let x = p.px + half, y = cy - th / 2;
+  if (x + tw > W - 12) x = p.px - tw - half;
   y = Math.max(10, Math.min(H - th - 10, y));
   tip.style.left = x + "px"; tip.style.top = y + "px";
 }
@@ -825,7 +868,7 @@ function renderList() {
   } else list.innerHTML = v.map(itemHTML).join("");
   list.querySelectorAll(".item").forEach(b => {
     b.onclick = () => { stopTour(); select(b.dataset.k); };
-    b.onmouseenter = () => PIN[b.dataset.k].g.classList.add("hot");
+    b.onmouseenter = () => { const g = PIN[b.dataset.k].g; g.classList.add("hot"); raise(g); };
     b.onmouseleave = () => PIN[b.dataset.k].g.classList.remove("hot");
   });
 }
@@ -867,6 +910,7 @@ function select(k, opts = {}) {
   const d = BY[k]; if (!d) return;
   const prev = cur; cur = d;
   pins.forEach(p => p.g.classList.toggle("sel", p.d.k === k));
+  raise(PIN[k].g);
   Object.values(stateEls).forEach(s => s.classList.remove("lit"));
   if (stateEls[STATES[d.st]]) stateEls[STATES[d.st]].classList.add("lit");
   document.querySelectorAll(".item").forEach(b => b.classList.toggle("active", b.dataset.k === k));
@@ -889,6 +933,8 @@ function closeDossier() {
   document.querySelectorAll(".item.active").forEach(b => b.classList.remove("active"));
   setHash("");
   stopTour();
+  hideTip();
+  goRegion("us");
 }
 
 /* ---------- dossier ---------- */
@@ -909,11 +955,11 @@ function renderDossier(d, fresh) {
   <div class="dscroll">
     <figure class="ph${fresh ? " enter" : ""}">
       <img src="img/${d.k}.jpg" alt="Campus of ${esc(d.name)}">
-      <div class="ph-top"><img class="dlogo" src="img/logo/${d.k}.png" alt="${esc(d.short)} seal"><span class="rkb">#${d.r}</span><span class="tierb">${t.name} · ${ROUTES[d.rt].label}</span><button class="xbtn" id="dClose" aria-label="Close">×</button></div>
+      <div class="ph-top"><span class="rkb">#${d.r}</span><span class="tierb">${t.name} · ${ROUTES[d.rt].label}</span><button class="xbtn" id="dClose" aria-label="Close">×</button></div>
       <figcaption><a href="${cr[2]}" target="_blank" rel="noopener">Photo: ${esc(cr[0])} · ${esc(cr[1])}</a></figcaption>
     </figure>
     <div class="dz">
-      <div class="rv" style="--i:0"><p class="loc">${esc(d.city)}, ${STATES[d.st]}</p><h2>${esc(d.short)}</h2>${d.short !== d.name ? `<p class="fullname">${esc(d.name)}</p>` : ""}</div>
+      <div class="rv ttl" style="--i:0"><div><p class="loc">${esc(d.city)}, ${STATES[d.st]}</p><h2>${esc(d.short)}</h2>${d.short !== d.name ? `<p class="fullname">${esc(d.name)}</p>` : ""}</div><span class="plate"><img class="dlogo" src="img/logo/${d.k}.png" alt="${esc(d.short)} seal"></span></div>
       <div class="stats rv" style="--i:1">
         <div><small>QS 2027</small><b>${esc(d.qs === "not ranked" ? "—" : d.qs)}</b><span>${d.qs === "not ranked" ? "not ranked" : "world rank"}</span></div>
         <div><small>Admit</small><b>${admitTxt(d)}</b><span>all rounds</span></div>
