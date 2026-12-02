@@ -111,6 +111,9 @@ a{color:inherit}
 .pin.off{opacity:0;pointer-events:none}
 .pin .pop{transform-box:fill-box;transform-origin:center;opacity:0}
 .ready .pin .pop{animation:pop .7s var(--ease) both;animation-delay:var(--d,0s)}
+/* once the intro has played, pins must not replay it when they are re-ordered in the DOM */
+#map.settled .pin .pop{animation:none;opacity:1}
+#map.settled .pin .pulse{animation-delay:0s}
 @keyframes pop{0%{opacity:0;transform:translateY(-26px) scale(.2)}60%{opacity:1;transform:translateY(2px) scale(1.12)}100%{opacity:1;transform:none}}
 .pin:focus{outline:none}
 .pin .foot{fill:var(--c);opacity:.55;filter:drop-shadow(0 0 6px var(--c))}
@@ -616,7 +619,10 @@ GHOSTS.forEach(makePin);
 const PIN = {}; pins.forEach(p => PIN[p.d.k] = p);
 /* draw the hovered or selected crest above its neighbours */
 /* moves the later siblings behind it instead of moving the node itself, so hover state and pointer events survive */
-function raise(g) { while (g.nextSibling) gPins.insertBefore(g.nextSibling, g); }
+function raise(g) {
+  if (!svg.classList.contains("settled")) svg.classList.add("settled");
+  while (g.nextSibling) gPins.insertBefore(g.nextSibling, g);
+}
 document.fonts && document.fonts.ready.then(() => pins.forEach(p => { try { p.rect.setAttribute("width", p.txt.getComputedTextLength() + 15); } catch (e) {} }));
 pins.forEach(p => p.rect.setAttribute("width", p.txt.textContent.length * 6.6 + 15));
 
@@ -1192,6 +1198,7 @@ try {
   if (!RM && len) coast.animate([{ strokeDasharray: `${len}`, strokeDashoffset: len }, { strokeDasharray: `${len}`, strokeDashoffset: 0 }], { duration: 2400, easing: "cubic-bezier(.6,.05,.2,1)" });
 } catch (e) {}
 requestAnimationFrame(() => document.body.classList.add("ready"));
+setTimeout(() => svg.classList.add("settled"), RM ? 0 : 3800);
 if (location.hash) setTimeout(route, RM ? 0 : 1500);
 })();
 </script>
